@@ -1,0 +1,61 @@
+# Unity (from github/gitignore Unity.gitignore)
+.utmp/
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+*.log
+
+# Burst writes lib_burst_generated.* here during a WebGL build
+/Data/
+
+# IDE and generated project files
+.vs/
+.idea/
+.vscode/
+.gradle/
+ExportedObj/
+.consulo/
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+/[Aa]ssets/Plugins/Editor/JetBrains*
+
+# Crash and build artefacts
+sysinfo.txt
+crashlytics-build.properties
+*.apk
+*.aab
+*.unitypackage
+*.unitypackage.meta
+*.app
+
+# Test-run output: `-runTests -testResults <file>` writes NUnit XML.
+/*[Tt]est[-_]?[Rr]esults*.xml
+
+# Claude Code local config
+/.claude/
+
+# OS noise
+.DS_Store
+desktop.ini
