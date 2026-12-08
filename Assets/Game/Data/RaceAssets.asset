@@ -1,0 +1,118 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0fb73350807e1ad9bc4157681b29e9c, type: 3}
+  m_Name: RaceAssets
+  m_EditorClassIdentifier: Game.Runtime::Racing.Race.RaceAssets
+  settings: {fileID: 11400000, guid: d85de75bbc2fe12f58b31589bf09a2fb, type: 2}
+  chassis:
+  - displayName: Stray
+    prefab: {fileID: 5024486465145043458, guid: f187f677e0ca6ed638cedef6743ae03e, type: 3}
+    blurb: All-wheel-drive hatch. Quick off the line and forgiving on gravel.
+    speed: 0.6
+    acceleration: 0.85
+    handling: 0.8
+    engine: {fileID: 8300000, guid: 6498abae1da1ba5598f8ae42a3f9b627, type: 3}
+    engineClipRpm: 1000
+    engineHigh: {fileID: 8300000, guid: 1c3d367d0e029a6f28fbcc41d2bae832, type: 3}
+    engineHighRpm: 3400
+    soundRpmScale: 0.85
+  - displayName: Outlaw
+    prefab: {fileID: 877157220921752356, guid: f37ac1ce9659e87cd9bb3ceb4247400a, type: 3}
+    blurb: Rear-drive V8. Fastest on the straights and happy to slide. Keep it pointed.
+    speed: 0.85
+    acceleration: 0.6
+    handling: 0.5
+    engine: {fileID: 8300000, guid: 2735944dfca7d3ac1be82f6755bcf294, type: 3}
+    engineClipRpm: 800
+    engineHigh: {fileID: 8300000, guid: af60a8acd6131e717a6a64983913e6e4, type: 3}
+    engineHighRpm: 3300
+    soundRpmScale: 1
+  - displayName: Mule
+    prefab: {fileID: 824891383687195809, guid: 3bf767eefe0558419a9d0957697fa845, type: 3}
+    blurb: '4x4 pickup. Heavy and tough: shrugs off hits, ruts and water.'
+    speed: 0.4
+    acceleration: 0.65
+    handling: 0.6
+    engine: {fileID: 8300000, guid: d26f4fc8e5864fe7a9c7dd57571c4e1e, type: 3}
+    engineClipRpm: 700
+    engineHigh: {fileID: 8300000, guid: 0cc7f29909dfe1503a12b225a4e4fde6, type: 3}
+    engineHighRpm: 1400
+    soundRpmScale: 0.47
+  assistProfiles:
+  - {fileID: 11400000, guid: b71b32226129a93ce9d1df52369746bb, type: 2}
+  - {fileID: 11400000, guid: e9146c62bbb7f1523988d8607174fab0, type: 2}
+  - {fileID: 11400000, guid: 17f6ec9bb825ed9258fab08387be9bcc, type: 2}
+  aiDrivers:
+  - {fileID: 11400000, guid: 9c5437b51eb5150ce84e95bda98b7313, type: 2}
+  - {fileID: 11400000, guid: e163aa3bc759da2bb9a1bd928f0bb2f9, type: 2}
+  - {fileID: 11400000, guid: 63f828c9986854f66940ac8d815af064, type: 2}
+  - {fileID: 11400000, guid: fb2b63256378ee6658ba303fe252e816, type: 2}
+  - {fileID: 11400000, guid: 894f65b49544692569c64c3c7d493b32, type: 2}
+  - {fileID: 11400000, guid: cb1b75f171f01e41a9edbfb7f565fa96, type: 2}
+  - {fileID: 11400000, guid: 473068c3ec3f9455b9639e0292819c97, type: 2}
+  items:
+  - {fileID: 11400000, guid: da62647bf778dcddcbcab1b6f1fdeb05, type: 2}
+  - {fileID: 11400000, guid: e52ad14be03dca797a136666bd88f33c, type: 2}
+  - {fileID: 11400000, guid: f266ab87d0c1fa5fdacfc3527c7bf303, type: 2}
+  - {fileID: 11400000, guid: 29fc840c0531b28d0af75fb33990a3a0, type: 2}
+  - {fileID: 11400000, guid: b3ba68ad2ccfb8631bb4597d507a1ab9, type: 2}
+  - {fileID: 11400000, guid: 577c296bac2c08245b9ac606e3d7c137, type: 2}
+  playerColors:
+  - {r: 0.95, g: 0.55, b: 0.05, a: 1}
+  - {r: 0.35, g: 0.7, b: 0.95, a: 1}
+  - {r: 0, g: 0.62, b: 0.45, a: 1}
+  - {r: 0.95, g: 0.9, b: 0.25, a: 1}
+  - {r: 0, g: 0.45, b: 0.75, a: 1}
+  - {r: 0.84, g: 0.32, b: 0, a: 1}
+  - {r: 0.8, g: 0.47, b: 0.65, a: 1}
+  - {r: 0.88, g: 0.88, b: 0.86, a: 1}
+  playerColorNames:
+  - Orange
+  - Sky
+  - Teal
+  - Yellow
+  - Blue
+  - Vermilion
+  - Pink
+  - White
+  crate: {fileID: 8391968978972468953, guid: d15df8d3602e5e5fcac3a3a2dc9170e3, type: 3}
+  plane: {fileID: 8381097676687046317, guid: 5235302adeb40413085655c7ad781129, type: 3}
+  rocket: {fileID: 6397155743899037617, guid: 8a01c7ab7cbb66bcb9df9bad49fbae47, type: 3}
+  oilSlick: {fileID: 7872454729113886328, guid: 382cdb8b36c819c62b2e9fd890fcbb42, type: 3}
+  caltrops: {fileID: 5459094583785232853, guid: d66ce30ef9e5611f3911164c642fcaf1, type: 3}
+  dust: {fileID: 8266143763637373503, guid: a9be383020d6d3b13aa449eb1c3ec63e, type: 3}
+  splash: {fileID: 8465307733502549121, guid: 3355b6433a3bdff08929aa5ce91b6c94, type: 3}
+  sparks: {fileID: 1392586968219827067, guid: cd87a4948aac647598ee453a944ad5c2, type: 3}
+  smoke: {fileID: 989839597451418041, guid: 81c46ccf4adf002259c080dafa8b1121, type: 3}
+  fire: {fileID: 3429097634549772193, guid: 4f6e713dbae374ea7b673789acbbd357, type: 3}
+  explosion: {fileID: 6388786459524842017, guid: a418a28233bd6b99ca33827b5b516f03, type: 3}
+  flame: {fileID: 4829081837917050535, guid: bc49cd9377dbb2bb3bc889bb8f7604a1, type: 3}
+  lineMaterial: {fileID: 2100000, guid: 92278a57f7f1c237ea2070f10feafd8d, type: 2}
+  markerMaterial: {fileID: 2100000, guid: 794ea3a15ea68eb3d835fcacb0534574, type: 2}
+  skid: {fileID: 8300000, guid: b156c6ca60449f9778cb18dbe469c8ee, type: 3}
+  gravel: {fileID: 8300000, guid: 9504a8d717ea5459b8fb5ef05389bed5, type: 3}
+  wind: {fileID: 8300000, guid: a73ba1ec377bcb9c9a04526a15d8469f, type: 3}
+  impact: {fileID: 8300000, guid: 1d9f61ff1cbf06128a389e22d7f3a287, type: 3}
+  scrape: {fileID: 8300000, guid: 362a37754e457efe5b3e3abda13b6c66, type: 3}
+  explosionSound: {fileID: 8300000, guid: 888d5ac4f5e35d14ba1653138bab98f1, type: 3}
+  rocketSound: {fileID: 8300000, guid: ab9629f79b819e0f7b2616f3803d04bb, type: 3}
+  pickup: {fileID: 8300000, guid: 60bc2d5bb725765b0b3aa5a10c31b3c5, type: 3}
+  beepLow: {fileID: 8300000, guid: fea7c887716b2ad93a963bc7b988b3c9, type: 3}
+  beepHigh: {fileID: 8300000, guid: 6d2779be96c87d64b9341a0a27292243, type: 3}
+  horn: {fileID: 8300000, guid: 9539c42774d82cac3be6df8e9e966d9e, type: 3}
+  nitroSound: {fileID: 8300000, guid: 8d99ab03df2d2261295eab87face2415, type: 3}
+  nitroLoop: {fileID: 8300000, guid: d903eea442fb04295842e8d41dda85a9, type: 3}
+  music: {fileID: 0}
+  uiMove: {fileID: 8300000, guid: 9bc0701a67c02c715b0b172ebff11e75, type: 3}
+  uiChange: {fileID: 8300000, guid: b5e6be6d8872f4fc380e242e6d6231c2, type: 3}
+  uiAccept: {fileID: 8300000, guid: 93277012b6bdd6295a828b22ad4fc08a, type: 3}
+  uiBack: {fileID: 8300000, guid: 85dc082b0eeeace4c9e10dda85585b26, type: 3}

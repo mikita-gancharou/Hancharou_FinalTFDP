@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a2abdd796ff437c7b0c9bda2206be00, type: 3}
+  m_Name: Nitrous
+  m_EditorClassIdentifier: Game.Runtime::Racing.Data.ItemDefinition
+  displayName: Nitrous
+  icon: {fileID: 0}
+  role: 2
+  kind: 5
+  color: {r: 0.3, g: 0.85, b: 1, a: 1}
+  power: 0
+  duration: 2.5
+  roofModel: {fileID: 0}
+  canUseBackward: 0
+  chargeable: 0
+  maxChargeSeconds: 1
+  dropWeightByPosition:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0.4
+      inSlope: 0
+      outSlope: 1.1
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1.5
+      inSlope: 1.1
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4

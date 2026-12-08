@@ -15,6 +15,12 @@ namespace Racing.Data
     {
         public string displayName = "Driver";
 
+        [Tooltip("Paint of this driver's team.")]
+        public Color livery = Color.gray;
+
+        [Tooltip("Preferred chassis: 0 Stray, 1 Outlaw, 2 Mule; -1 picks at random.")]
+        public int chassis = -1;
+
         [Header("Driving")]
         [Tooltip("How closely the racing line is followed.")]
         [Range(0f, 1f)] public float skill = 0.7f;

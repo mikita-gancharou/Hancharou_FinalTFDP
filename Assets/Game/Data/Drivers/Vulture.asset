@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a352c55276c85da85a801fa6327dbc2a, type: 3}
+  m_Name: Vulture
+  m_EditorClassIdentifier: Game.Runtime::Racing.Data.AIDriverProfile
+  displayName: Vulture
+  livery: {r: 0.16, g: 0.16, b: 0.18, a: 1}
+  chassis: 1
+  skill: 0.84
+  brakingMargin: 1.1
+  reactionSeconds: 0.19000001
+  aggression: 0.65
+  itemUsage: 0.8
+  jokerStrategy: 1
+  catchUp: 0.3

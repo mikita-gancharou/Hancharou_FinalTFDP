@@ -10,6 +10,17 @@ namespace Racing.Data
         Trap,
     }
 
+    /// <summary>What an item does when used; each kind has its behaviour in <c>CarItems</c>.</summary>
+    public enum ItemKind
+    {
+        Rocket,
+        Harpoon,
+        Caltrops,
+        Oil,
+        Repair,
+        Nitrous,
+    }
+
     /// <summary>
     /// One pickup type. Behavior lives in components; this asset holds what designers tune.
     /// </summary>
@@ -19,6 +30,16 @@ namespace Racing.Data
         public string displayName = "Item";
         public Sprite icon;
         public ItemRole role = ItemRole.Offense;
+        public ItemKind kind = ItemKind.Rocket;
+
+        [Tooltip("Colour of the roof model and the HUD icon.")]
+        public Color color = Color.white;
+
+        [Tooltip("Damage, repair or boost strength, depending on the kind.")]
+        [Min(0f)] public float power = 30f;
+
+        [Tooltip("Seconds an effect lasts: slick, puncture, reel-in, burst.")]
+        [Min(0f)] public float duration = 2f;
 
         [Tooltip("Shown on the roof mount while the item is held.")]
         public GameObject roofModel;

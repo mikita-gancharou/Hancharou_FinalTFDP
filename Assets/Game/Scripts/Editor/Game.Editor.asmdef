@@ -3,7 +3,8 @@
     "rootNamespace": "Racing.EditorTools",
     "references": [
         "Game.Runtime",
-        "Unity.InputSystem"
+        "Unity.InputSystem",
+        "Unity.Cinemachine"
     ],
     "includePlatforms": [
         "Editor"

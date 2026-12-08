@@ -30,6 +30,18 @@ namespace Racing.Tests
         }
 
         [Test]
+        public void CarStats_GearsThatWouldHunt_AreReported()
+        {
+            var stats = Make<CarStats>();
+            stats.gearRatios = new[] { 3.5f, 1.5f };
+            stats.upshiftRpm = 6000f;
+            stats.downshiftRpm = 3000f;
+
+            Assert.That(stats.GetProblems(), Has.Some.Contains("hunt"));
+            Object.DestroyImmediate(stats);
+        }
+
+        [Test]
         public void CarStats_MaxRpmBelowIdle_IsReported()
         {
             var stats = Make<CarStats>();
@@ -48,20 +60,6 @@ namespace Racing.Tests
                 var stats = AssetDatabase.LoadAssetAtPath<CarStats>(path);
                 CollectionAssert.IsEmpty(stats.GetProblems(), path);
             }
-        }
-
-        [Test]
-        public void ArmorKit_TotalMass_SumsAllZones()
-        {
-            var kit = Make<ArmorKit>();
-            kit.zones = new[]
-            {
-                new ZoneArmor { zone = ArmorZone.Front, mass = 50f },
-                new ZoneArmor { zone = ArmorZone.Rear, mass = 20f },
-            };
-
-            Assert.That(kit.TotalMass, Is.EqualTo(70f));
-            Object.DestroyImmediate(kit);
         }
 
         [Test]

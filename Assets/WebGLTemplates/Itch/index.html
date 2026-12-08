@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no">
+    <title>{{{ PRODUCT_NAME }}}</title>
+    <style>
+      html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #15120e; }
+      canvas { position: fixed; left: 0; top: 0; width: 100%; height: 100%; display: block; outline: none; background: #15120e; }
+      .loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+                 gap: 18px; color: #f2a33a; font: 800 30px/1.2 system-ui, sans-serif; letter-spacing: 0.12em; text-align: center; }
+      .loading small { color: #c9bfae; font-size: 14px; font-weight: 600; letter-spacing: 0.24em; max-width: 80vw; }
+      .bar { width: min(420px, 60vw); height: 6px; background: #3a3128; }
+      .bar div { width: 0; height: 100%; background: #f2a33a; }
+    </style>
+  </head>
+  <body>
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+    <div class="loading" id="loading">
+      <div>{{{ PRODUCT_NAME.toUpperCase() }}}</div>
+      <div class="bar"><div id="progress"></div></div>
+      <small id="status">LOADING</small>
+    </div>
+    <script src="Build/{{{ LOADER_FILENAME }}}"></script>
+    <script>
+      // The canvas fills the page, so the same build fits itch.io's 1280 x 720 frame and its
+      // fullscreen button. Pixel ratio 1: a laptop GPU in a browser cannot afford more.
+      var canvas = document.querySelector("#unity-canvas");
+      canvas.addEventListener("pointerdown", function () { canvas.focus(); });
+      // "?benchmark" runs the performance benchmark (Docs/Performance.md); "&ablate=noshadows,nohud",
+      // "&seconds=30" and "&quality=1" are passed on, "&w=1920&h=1080" fixes the canvas size.
+      var query = new URLSearchParams(location.search);
+      var args = [];
+      if (query.has("benchmark")) {
+        args.push("-benchmark");
+        ["ablate", "seconds", "quality"].forEach(function (key) { if (query.get(key)) args.push("-" + key, query.get(key)); });
+        if (query.get("w") && query.get("h")) {
+          canvas.style.width = query.get("w") + "px";
+          canvas.style.height = query.get("h") + "px";
+        }
+        countDraws(1000 * (Number(query.get("seconds")) || 60));
+      }
+
+      // A release player can't count its draw calls, so the page counts what reaches WebGL: draw
+      // calls per animation frame over the benchmark's window, logged as "BENCHGL {json}" next to
+      // the benchmark's own line.
+      function countDraws(windowMs) {
+        var frames = [], current = 0, proto = WebGL2RenderingContext.prototype;
+        ["drawElements", "drawArrays", "drawElementsInstanced", "drawArraysInstanced", "drawRangeElements"].forEach(function (name) {
+          var original = proto[name];
+          proto[name] = function () { current++; return original.apply(this, arguments); };
+        });
+        (function tick(time) {
+          frames.push([time, current]);
+          current = 0;
+          if (frames.length > 30000) frames.shift();
+          requestAnimationFrame(tick);
+        })(performance.now());
+        var log = console.log;
+        console.log = function (message) {
+          if (typeof message === "string" && message.indexOf("BENCHMARK ") === 0) {
+            var now = performance.now(), recent = frames.filter(function (f) { return now - f[0] <= windowMs && f[1] > 0; });
+            var draws = recent.reduce(function (sum, f) { return sum + f[1]; }, 0);
+            log.call(console, "BENCHGL " + JSON.stringify({ frames: recent.length, draws_per_frame: Math.round(10 * draws / Math.max(1, recent.length)) / 10 }));
+          }
+          return log.apply(console, arguments);
+        };
+      }
+      createUnityInstance(canvas, {
+        arguments: args,
+        dataUrl: "Build/{{{ DATA_FILENAME }}}",
+        frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+#if USE_WASM
+        codeUrl: "Build/{{{ CODE_FILENAME }}}",
+#endif
+#if SYMBOLS_FILENAME
+        symbolsUrl: "Build/{{{ SYMBOLS_FILENAME }}}",
+#endif
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+        productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+        productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+        devicePixelRatio: 1,
+      }, function (progress) {
+        document.querySelector("#progress").style.width = (100 * progress) + "%";
+      }).then(function () {
+        document.querySelector("#loading").remove();
+        canvas.focus();
+      }).catch(function (message) {
+        document.querySelector("#status").textContent = String(message);
+      });
+    </script>
+  </body>
+</html>

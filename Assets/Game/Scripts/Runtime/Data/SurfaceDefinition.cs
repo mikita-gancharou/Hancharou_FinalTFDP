@@ -19,6 +19,8 @@ namespace Racing.Data
 
         [Header("Feedback")]
         public bool emitsDust;
+        [Tooltip("Wheels throw spray, and a car that drives in throws a splash (CarDust).")]
+        public bool splashes;
         public GameObject wheelParticles;
         public AudioClip rollingLoop;
         public Color skidMarkColor = new(0.1f, 0.1f, 0.1f, 0.8f);

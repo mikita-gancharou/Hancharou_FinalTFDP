@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a352c55276c85da85a801fa6327dbc2a, type: 3}
+  m_Name: Dozer
+  m_EditorClassIdentifier: Game.Runtime::Racing.Data.AIDriverProfile
+  displayName: Dozer
+  livery: {r: 0.9, g: 0.7, b: 0.1, a: 1}
+  chassis: 2
+  skill: 0.72
+  brakingMargin: 1.15
+  reactionSeconds: 0.22
+  aggression: 0.95
+  itemUsage: 0.5
+  jokerStrategy: 1
+  catchUp: 0.3
